@@ -27,11 +27,4 @@ def next_question(order):
     if not missing:
         question.append("Order Complete")
 
-    return str(question)
-
-
-print(
-    next_question(
-        {"customer": "Ana", "product": "chuletas", "kilos": 2, "pickup_time": "17:00"}
-    )
-)
+    return question
