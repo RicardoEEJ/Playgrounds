@@ -27,4 +27,4 @@ def next_question(order):
     if not missing:
         question.append("Order Complete")
 
-    return question
+    return " and ".join(question)
