@@ -28,3 +28,15 @@ def next_question(order):
         question.append("Order Complete")
 
     return " and ".join(question)
+
+
+print(
+    next_question(
+        {"customer": "Ana", "product": "chuletas", "kilos": None, "pickup_time": None}
+    )
+)
+print(
+    next_question(
+        {"customer": "Ana", "product": "chuletas", "kilos": 2, "pickup_time": "17:00"}
+    )
+)
