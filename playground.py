@@ -32,24 +32,19 @@ def next_question(order):
     return " and ".join(question)
 
 
-# print(
-# next_question(
-#    {"customer": "Ana", "product": "chuletas", "kilos": None, "pickup_time": None}))
-
-
-shopping = {"milk": 2, "bread": 1}
-
-with open("shopping.json", "w") as f:
-    json.dump(shopping, f)
-
-with open("shopping.json", "r") as f:
-    data = json.load(f)
-
-
 def save_order(order, filename):
     with open(filename, "w") as f:
         json.dump(order, f, indent=4)
 
 
 save_order(order, "test.json")
-save_order(order, "order.json")
+
+
+def load_order(file):
+    with open(file, "r") as r:
+        return json.load(r)
+
+
+loaded = load_order("test.json")
+print(loaded)
+print(missing_info(loaded))
