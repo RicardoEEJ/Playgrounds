@@ -8,9 +8,9 @@ order = {"customer": "Ana", "product": "chuletas", "kilos": None, "pickup_time":
 def missing_info(order):
     need_att = []
 
-    for items, object in order.items():
-        if object is None:
-            need_att.append(items)
+    for reqs, details in order.items():
+        if details is None:
+            need_att.append(reqs)
 
     return need_att
 
@@ -20,13 +20,13 @@ def next_question(order):
     question = []
     if "customer" in missing:
         question.append("Please tell me your Name")
-    if "product" in missing:
+    elif "product" in missing:
         question.append("Please tell me what you would like to order")
-    if "kilos" in missing:
+    elif "kilos" in missing:
         question.append("How many kilos did you want?")
-    if "pickup_time" in missing:
+    elif "pickup_time" in missing:
         question.append("When would you like to pick this up")
-    if not missing:
+    else:
         question.append("Order Complete")
 
     return " and ".join(question)
@@ -37,14 +37,15 @@ def save_order(order, filename):
         json.dump(order, f, indent=4)
 
 
-save_order(order, "test.json")
-
-
 def load_order(file):
     with open(file, "r") as r:
         return json.load(r)
 
 
-loaded = load_order("test.json")
-print(loaded)
-print(missing_info(loaded))
+while len(missing_info(order)) > 0:
+    answer = input(f"Please answer this question: {next_question(order)}: ")
+    for answers in answer:
+        order[answer] = "answers"
+
+    if answer.strip().lower() == "quit":
+        break
