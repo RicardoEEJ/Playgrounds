@@ -44,8 +44,9 @@ def load_order(file):
 
 while len(missing_info(order)) > 0:
     answer = input(f"Please answer this question: {next_question(order)}: ")
-    for answers in answer:
-        order[answer] = "answers"
-
     if answer.strip().lower() == "quit":
         break
+    order[missing_info(order)[0]] = answer
+
+
+print(order)
