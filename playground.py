@@ -1,6 +1,7 @@
 import json
 
 order = {"customer": "Ana", "product": "chuletas", "kilos": None, "pickup_time": None}
+order_file = "order.json"  # NEW: the file name, written only once
 
 """ Takes the information of which field is missing"""
 
@@ -48,5 +49,12 @@ while len(missing_info(order)) > 0:
         break
     order[missing_info(order)[0]] = answer
 
+if len(missing_info(order)) == 0:
+    save_order(order, order_file)  # CHANGED: order1 is now order_file
+    print("Order Complete, thanks")
 
-print(order)
+    loaded = load_order(order_file)  # NEW: read the file back
+    print("From the file:", loaded)  # NEW: show what was in it
+
+
+print("In memory:", order)  # CHANGED: added a label
