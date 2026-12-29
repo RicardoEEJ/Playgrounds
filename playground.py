@@ -45,16 +45,28 @@ def load_order(file):
 
 while len(missing_info(order)) > 0:
     answer = input(f"Please answer this question: {next_question(order)}: ")
+    empty_ans = answer.strip()
+    answergiven = True
     if answer.strip().lower() == "quit":
         break
+
+    if len(empty_ans) == 0:
+        answergiven = False
+
+        while not answergiven:
+            print("please Input your answer")
+            answer = input(f"{next_question(order)}: ")
+            order[missing_info(order)[0]] = answer
+
     order[missing_info(order)[0]] = answer
+
 
 if len(missing_info(order)) == 0:
     save_order(order, order_file)  # CHANGED: order1 is now order_file
     print("Order Complete, thanks")
 
     loaded = load_order(order_file)  # NEW: read the file back
-    print("From the file:", loaded)  # NEW: show what was in it
+    # print("From the file:", loaded)  # NEW: show what was in it
 
 
-print("In memory:", order)  # CHANGED: added a label
+# print("In memory:", order)  # CHANGED: added a label
