@@ -45,20 +45,16 @@ def load_order(file):
 
 while len(missing_info(order)) > 0:
     answer = input(f"Please answer this question: {next_question(order)}: ")
-    empty_ans = answer.strip()
-    answergiven = True
-    if answer.strip().lower() == "quit":
+    clean_ans = answer.strip()
+
+    if clean_ans.lower() == "quit":
         break
 
-    if len(empty_ans) == 0:
-        answergiven = False
+    if len(clean_ans) == 0:
+        answer = print("I missed your answer")
+        continue
 
-        while not answergiven:
-            print("please Input your answer")
-            answer = input(f"{next_question(order)}: ")
-            order[missing_info(order)[0]] = answer
-
-    order[missing_info(order)[0]] = answer
+    order[missing_info(order)[0]] = clean_ans
 
 
 if len(missing_info(order)) == 0:
@@ -69,4 +65,4 @@ if len(missing_info(order)) == 0:
     # print("From the file:", loaded)  # NEW: show what was in it
 
 
-# print("In memory:", order)  # CHANGED: added a label
+print("In memory:", order)  # CHANGED: added a label
