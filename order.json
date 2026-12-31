@@ -1,6 +1,6 @@
 {
     "customer": "Ana",
     "product": "chuletas",
-    "kilos": "9",
-    "pickup_time": "9"
+    "kilos": 2.0,
+    "pickup_time": "s"
 }

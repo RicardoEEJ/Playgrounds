@@ -44,26 +44,22 @@ def load_order(file):
 
 
 while len(missing_info(order)) > 0:
-    value = missing_info(order)
-    if "kilos" in value:
-        answer = input("Please tell me how many kilos you need: ")
-        try:
-            answer = int(answer)
-        except ValueError:
-            print("Please Type a number")
-            continue
-
     answer = input(f"Please answer this question: {next_question(order)}: ")
-    if "kilos" in answer.lower():
-        break
+    value = missing_info(order)
     clean_ans = answer.strip()
-
     if clean_ans.lower() == "quit":
         break
 
-    if len(clean_ans) == 0:
+    if len(answer) == 0:
         answer = print("I missed your answer")
         continue
+
+    if value[0] == "kilos":
+        try:
+            clean_ans = float(answer)
+        except ValueError:
+            print("Please Type a number")
+            continue
 
     order[missing_info(order)[0]] = clean_ans
 
