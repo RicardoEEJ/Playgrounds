@@ -1,4 +1,6 @@
 import json
+from datetime import datetime
+
 
 order = {"customer": "Ana", "product": "chuletas", "kilos": None, "pickup_time": None}
 order_file = "order.json"  # NEW: the file name, written only once
@@ -50,7 +52,7 @@ while len(missing_info(order)) > 0:
     if clean_ans.lower() == "quit":
         break
 
-    if len(answer) == 0:
+    if len(clean_ans) == 0:
         answer = print("I missed your answer")
         continue
 
@@ -59,6 +61,13 @@ while len(missing_info(order)) > 0:
             clean_ans = float(answer)
         except ValueError:
             print("Please Type a number")
+            continue
+
+    if value[0] == "pickup_time":
+        try:
+            datetime.strptime(clean_ans, "%d/%m/%Y %H:%M")
+        except ValueError:
+            print("please write dates in DD/MM/AAAA and TIME 23:59")
             continue
 
     order[missing_info(order)[0]] = clean_ans
