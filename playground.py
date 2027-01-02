@@ -62,12 +62,18 @@ while len(missing_info(order)) > 0:
         except ValueError:
             print("Please Type a number")
             continue
+        if clean_ans <= 0:
+            print("Oops, that's a bit impossible")
+            continue
 
     if value[0] == "pickup_time":
         try:
-            datetime.strptime(clean_ans, "%d/%m/%Y %H:%M")
+            whenpickup = datetime.strptime(clean_ans, "%d/%m/%Y %H:%M")
         except ValueError:
             print("please write dates in DD/MM/AAAA and TIME 23:59")
+            continue
+        if whenpickup < datetime.now():
+            print("Please enter a date in the future")
             continue
 
     order[missing_info(order)[0]] = clean_ans
